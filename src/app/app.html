@@ -1,0 +1,15 @@
+<main class="contenedor">
+  <h1>Reproductor</h1>
+
+  <app-buscador-musica (alBuscar)="filtroTexto = $event" />
+
+  @for (cancion of cancionesFiltradas; track cancion.id) {
+    <app-tarjeta-cancion
+      [cancion]="cancion"
+      (alSeleccionar)="seleccionarCancion($event)"
+      (alFavorito)="alternarFavorita($event)"
+    />
+  }
+
+  <app-reproductor-musica [cancionActual]="cancionActual" />
+</main>

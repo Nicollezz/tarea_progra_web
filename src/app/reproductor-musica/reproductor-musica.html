@@ -1,0 +1,11 @@
+<div class="reproductor">
+  @if (cancionActual) {
+    <p><strong>Reproduciendo:</strong> {{ cancionActual.titulo }} ({{ cancionActual.artista }})</p>
+    <p>Estado: {{ pausada ? 'En pausa' : 'Sonando' }}</p>
+    <button type="button" (click)="cambiarPausa()">
+      {{ pausada ? 'Reanudar' : 'Pausar' }}
+    </button>
+  } @else {
+    <p>No hay ninguna canción seleccionada.</p>
+  }
+</div>

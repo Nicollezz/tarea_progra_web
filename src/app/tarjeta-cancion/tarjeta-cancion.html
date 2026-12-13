@@ -1,0 +1,12 @@
+<div class="tarjeta">
+  <div>
+    <h3>{{ cancion.titulo }}</h3>
+    <p>{{ cancion.artista }} - {{ cancion.genero }}</p>
+  </div>
+  <div>
+    <button type="button" (click)="marcarFavorito()">
+      {{ cancion.favorita ? 'Me gusta' : 'No me gusta' }}
+    </button>
+    <button type="button" (click)="seleccionar()">Escuchar</button>
+  </div>
+</div>
