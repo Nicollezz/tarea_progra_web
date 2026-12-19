@@ -1,0 +1,53 @@
+<section class="pokedex-contenedor">
+  <h1>Pokedex</h1>
+
+
+  
+  <div class="contenido">
+    <ul class="lista-pokemon">
+      @for (pokemon of listadoPokemons()?.results; track pokemon.name) {
+        <li>
+          <button type="button" (click)="verDetalle(pokemon.name)">
+            {{ pokemon.name }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (pokemonSeleccionado(); as detalle) {
+      <aside class="detalle-pokemon">
+        <h2>#{{ detalle.id }} {{ detalle.name }}</h2>
+        @if (detalle.sprites.front_default) {
+          <img [src]="detalle.sprites.front_default" [alt]="detalle.name" />
+        }
+        <p>Altura: {{ detalle.height }}</p>
+        <p>Peso: {{ detalle.weight }}</p>
+        <p>
+          Tipos:
+          @for (slot of detalle.types; track slot.slot) {
+            <span>{{ slot.type.name }} </span>
+          }
+        </p>
+      </aside>
+    
+    <div class="controles">
+    <button
+      type="button"
+      [disabled]="!listadoPokemons()?.previous"
+      (click)="paginaAnterior()"
+    >
+      Pagina anterior
+    </button>
+    <button
+      type="button"
+      [disabled]="!listadoPokemons()?.next"
+      (click)="paginaSiguiente()"
+    >
+      Ver siguiente pagina
+    </button>
+  </div>
+
+    }
+
+  </div>
+</section>

@@ -1,0 +1,77 @@
+.pokedex-contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f5ec;
+  color: #1e293b;
+  border: 3px solid #dc2626;
+  border-radius: 14px;
+  box-shadow: 0 8px 0 #991b1b;
+}
+
+.controles {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controles button {
+  padding: 8px 14px;
+  border: 2px solid #1d4ed8;
+  border-radius: 8px;
+  background-color: #facc15;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  background-color: #eab308;
+}
+
+.controles button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contenido {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.lista-pokemon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-pokemon button {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  text-transform: capitalize;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lista-pokemon button:hover {
+  background-color: #fef08a;
+  border-color: #dc2626;
+}
+
+.detalle-pokemon {
+  padding: 16px;
+  border: 2px solid #dc2626;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  color: #0f172a;
+  text-transform: capitalize;
+}
